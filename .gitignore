@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-specific
+.env
+.env.local
+openclaw.json
+config/openclaw.json
+
+# Logs
+logs/
+*.log
+
+# Backups (local .gitignore only)
+backups/
+*.tar.gz
+*.bak
