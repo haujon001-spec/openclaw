@@ -26,6 +26,9 @@ Thumbs.db
 openclaw.json
 config/openclaw.json
 
+# Secrets (API keys, credentials — never commit)
+secrets/
+
 # Logs
 logs/
 *.log

@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.8",
+    "lastTouchedAt": "2026-03-10T07:31:08.029Z",
+    "updatedFor": "Orca 2 Ollama LLM Integration"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-10T07:31:07.998Z",
+    "lastRunVersion": "2026.3.8",
+    "lastRunCommand": "configure",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "ollama:orca2": {
+        "provider": "ollama",
+        "mode": "local"
+      }
+    }
+  },
+  "llm": {
+    "provider": "ollama",
+    "model": "orca-mini",
+    "base_url": "http://localhost:11434",
+    "enabled": true,
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "num_predict": 2048,
+      "timeout_seconds": 60
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama/orca-mini",
+        "fallbacks": [
+          "ollama/orca-mini"
+        ]
+      },
+      "models": {
+        "ollama/orca-mini": {
+          "alias": "Orca 2 Offline LLM",
+          "provider": "ollama",
+          "url": "http://localhost:11434"
+        }
+      },
+      "workspace": "/root/.openclaw/workspace"
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "allow": ["group:web"],
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "tavily",
+        "maxResults": 10,
+        "cacheTtlMinutes": 15
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "allowlist",
+      "botToken": "8684373141:AAGNsYpidW-L3aGcXzCwkudFz-a1Wn9i1ck",
+      "allowFrom": [
+        "8693845661"
+      ],
+      "groupPolicy": "allowlist",
+      "streaming": "partial"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "3a307b0a8f7115b78c2367c1a1db1926a3923f89fe154f47"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "skills": {
+    "entries": {
+      "sag": {
+        "apiKey": "ddc8dc12c82ca4c17c5575604df4225f1272ad3ba85a3490aa5783ecd3245a06"
+      }
+    }
+  },
+  "plugins": {
+    "allow": ["openclaw-tavily"],
+    "entries": {
+      "telegram": {
+        "enabled": true
+      },
+      "openclaw-tavily": {
+        "enabled": true
+      }
+    }
+  }
+}
